@@ -53,6 +53,12 @@ describe('população de Igatu (21/11)', () => {
     expect(sobre).toContain('pouco mais de 400 moradores');
     expect(sobre).not.toMatch(/cerca de 500/);
   });
+
+  it('a página Igatu usa o mesmo número, sem "algumas centenas"', () => {
+    const igatu = ler('src/pages/igatu.astro');
+    expect(igatu).toContain('pouco mais de 400 moradores');
+    expect(igatu).not.toMatch(/algumas centenas/);
+  });
 });
 
 describe('mutirão de limpeza (21/11)', () => {
