@@ -11,5 +11,9 @@ export const EVENTO = {
   // Preço único do passaporte, em centavos. No cartão, a taxa é repassada ao comprador
   // pelo checkout da InfinitePay (o festival não arca com ela).
   preco: 16000,
-  camisetas: ['PP', 'P', 'M', 'G', 'GG', 'XG'] as const,
+  // Feminina tem tamanho único (gravado como FEM); masculina vai de P a GG.
+  camisetas: ['FEM', 'P', 'M', 'G', 'GG'] as const,
+  camisetasMasc: ['P', 'M', 'G', 'GG'] as const,
+  // O que vem no kit de quem se inscreve (entregue no festival).
+  kit: ['Camiseta', 'Magnésio', 'Paçoca Larikinha', 'Adesivo', 'Pulseira'] as const,
 } as const;
