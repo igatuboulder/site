@@ -139,7 +139,7 @@ describe('apoios com o mesmo peso visual (área preenchida igual)', () => {
   it('cada logo de apoio ocupa a mesma área preenchida no rodapé (±6%)', () => {
     for (const p of APOIOS.filter((p) => p.arquivo)) {
       const h = alturaApoio(p);
-      const area = h * h * p.proporcao! * p.tinta!;
+      const area = (h * h * p.proporcao! * p.tinta!) / (p.ajuste ?? 1) ** 2;
       expect(Math.abs(area - AREA_APOIO) / AREA_APOIO, `${p.nome}: ${h}px`).toBeLessThan(0.06);
     }
   });
@@ -147,5 +147,17 @@ describe('apoios com o mesmo peso visual (área preenchida igual)', () => {
   it('o rodapé usa a altura calculada nas logos de apoio', () => {
     const b = readFileSync('src/layouts/Base.astro', 'utf8');
     expect(b).toMatch(/alturaApoio\(p\)/);
+  });
+});
+
+describe('Hostel Igatu um pouco maior, do tamanho da Larikinha', () => {
+  it('o selo do Hostel tem a altura do selo da Larikinha (±2 px)', () => {
+    const h = APOIOS.find((p) => p.nome === 'Hostel Igatu')!;
+    const l = APOIOS.find((p) => p.nome === 'Larikinha')!;
+    expect(Math.abs(alturaApoio(h) - alturaApoio(l))).toBeLessThanOrEqual(2);
+  });
+
+  it('só o Hostel tem ajuste fino', () => {
+    expect(APOIOS.filter((p) => p.ajuste).map((p) => p.nome)).toEqual(['Hostel Igatu']);
   });
 });
