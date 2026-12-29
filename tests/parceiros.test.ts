@@ -100,3 +100,17 @@ describe('link da Gênesis', () => {
     expect(todos.find((p) => p.nome === 'Gênesis')?.link).toBe('https://www.instagram.com/genesisclimb/');
   });
 });
+
+describe('4climb entre os apoios', () => {
+  it('4climb é apoio, com logo e link para o site oficial da marca', () => {
+    const f = APOIOS.find((p) => p.nome === '4climb');
+    expect(f?.arquivo).toBe('4climb');
+    expect(f?.link).toBe('https://www.4climb.com.br/');
+  });
+
+  it('4climb fica só em Apoio, depois da Fullcrimp', () => {
+    expect([...REALIZACAO, ...PATROCINIO].map((p) => p.nome)).not.toContain('4climb');
+    const nomes = APOIOS.map((p) => p.nome);
+    expect(nomes.indexOf('4climb')).toBe(nomes.indexOf('Fullcrimp') + 1);
+  });
+});
