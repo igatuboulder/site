@@ -18,4 +18,5 @@ export const APOIOS: Parceiro[] = [
   { nome: 'Gênesis', arquivo: 'genesis', link: 'https://www.instagram.com/genesisclimb/' },
   { nome: 'Bendito', arquivo: 'bendito', link: 'https://www.instagram.com/benditolencois/' },
   { nome: 'Fullcrimp', arquivo: 'fullcrimp', link: 'https://www.fullcrimp.com.br/' },
+  { nome: '4climb', arquivo: '4climb', link: 'https://www.4climb.com.br/' },
 ];
