@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { existsSync } from 'node:fs';
-import { REALIZACAO, PATROCINIO, APOIOS } from '../src/data/parceiros';
+import { existsSync, readFileSync } from 'node:fs';
+import { REALIZACAO, PATROCINIO, APOIOS, AREA_APOIO, alturaApoio } from '../src/data/parceiros';
 
 describe('parceiros', () => {
   it('Bendito está entre os apoios', () => {
@@ -112,5 +112,40 @@ describe('4climb entre os apoios', () => {
     expect([...REALIZACAO, ...PATROCINIO].map((p) => p.nome)).not.toContain('4climb');
     const nomes = APOIOS.map((p) => p.nome);
     expect(nomes.indexOf('4climb')).toBe(nomes.indexOf('Fullcrimp') + 1);
+  });
+});
+
+describe('apoios com o mesmo peso visual (área preenchida igual)', () => {
+  const dims = (arquivo: string) => {
+    const b = readFileSync(`public/img/logos/${arquivo}.png`);
+    return { w: b.readUInt32BE(16), h: b.readUInt32BE(20) };
+  };
+
+  it('todo apoio com logo tem proporção e tinta medidas', () => {
+    for (const p of APOIOS.filter((p) => p.arquivo)) {
+      expect(p.proporcao, p.nome).toBeGreaterThan(0);
+      expect(p.tinta, p.nome).toBeGreaterThan(0);
+      expect(p.tinta, p.nome).toBeLessThanOrEqual(1);
+    }
+  });
+
+  it('a proporção anotada bate com o arquivo da logo', () => {
+    for (const p of APOIOS.filter((p) => p.arquivo)) {
+      const { w, h } = dims(p.arquivo!);
+      expect(Math.abs(p.proporcao! - w / h) / (w / h), p.nome).toBeLessThan(0.01);
+    }
+  });
+
+  it('cada logo de apoio ocupa a mesma área preenchida no rodapé (±6%)', () => {
+    for (const p of APOIOS.filter((p) => p.arquivo)) {
+      const h = alturaApoio(p);
+      const area = h * h * p.proporcao! * p.tinta!;
+      expect(Math.abs(area - AREA_APOIO) / AREA_APOIO, `${p.nome}: ${h}px`).toBeLessThan(0.06);
+    }
+  });
+
+  it('o rodapé usa a altura calculada nas logos de apoio', () => {
+    const b = readFileSync('src/layouts/Base.astro', 'utf8');
+    expect(b).toMatch(/alturaApoio\(p\)/);
   });
 });
