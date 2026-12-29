@@ -3,7 +3,7 @@ import '../styles/global.css';
 import IconeInstagram from '../components/IconeInstagram.astro';
 import { EVENTO } from '../config/evento';
 import { PAGINAS } from '../data/navegacao';
-import { REALIZACAO, PATROCINIO, APOIOS, type Parceiro } from '../data/parceiros';
+import { REALIZACAO, PATROCINIO, APOIOS, alturaApoio, type Parceiro } from '../data/parceiros';
 interface Props { titulo?: string; descricao?: string }
 const { titulo, descricao } = Astro.props;
 const tituloFinal = titulo ? `${titulo} · IgatuBoulder ${EVENTO.ano}` : `${EVENTO.nome} ${EVENTO.ano} · ${EVENTO.edicao}ª edição`;
@@ -54,7 +54,8 @@ const atual = Astro.url.pathname.replace(/\/$/, '') || '/';
       {grupos.map(([rotulo, lista, cls]) => (
         <div class:list={['grupo', cls]}><p class="rotulo">{rotulo}</p><div class="logos">
           {lista.map((p) => {
-            const marca = p.arquivo ? <img src={`/img/logos/${p.arquivo}.png`} alt={p.nome} loading="lazy" /> : <span class="nome-parceiro">{p.nome.toUpperCase()}</span>;
+            const altura = cls === 'apoio' && p.tinta ? alturaApoio(p) : undefined;
+            const marca = p.arquivo ? <img src={`/img/logos/${p.arquivo}.png`} alt={p.nome} loading="lazy" style={altura ? `height: ${altura}px` : undefined} /> : <span class="nome-parceiro">{p.nome.toUpperCase()}</span>;
             return p.link ? <a class="marca" href={p.link} target="_blank" rel="noopener" aria-label={`${p.nome} (abre o site da marca)`}>{marca}</a> : marca;
           })}
         </div></div>
